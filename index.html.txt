@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Business Tracker - All Features</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #ddd;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .tab {
+            padding: 10px 15px;
+            cursor: pointer;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            border-radius: 5px 5px 0 0;
+            font-size: 14px;
+        }
+        .tab.active {
+            background: white;
+            border-bottom: 2px solid white;
+            margin-bottom: -2px;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 12px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px;
+            text-align: left;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        input[type="text"], input[type="number"], select, textarea {
+            width: 100%;
+            padding: 4px;
+            border: none;
+            background: transparent;
+            font-size: 12px;
+        }
+        input[type="text"]:focus, input[type="number"]:focus, select:focus {
+            background: #fff3cd;
+            outline: 2px solid #ffc107;
+        }
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .card h3 {
+            margin: 0 0 8px 0;
+            font-size: 1em;
+        }
+        .card .value {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        .profitable { background: linear-gradient(135deg, #4CAF50, #45a049); }
+        .break-even { background: linear-gradient(135deg, #ff9800, #e68900); }
+        .loss { background: linear-gradient(135deg, #f44336, #da190b); }
+        .btn {
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin: 5px;
+            font-size: 13px;
+        }
+        .add-row-btn {
+            background: #4CAF50;
+            color: white;
+        }
+        .export-btn {
+            background: #2196F3;
+            color: white;
+        }
+        .template-btn {
+            background: #9C27B0;
+            color: white;
+        }
+        .printavo-btn {
+            background: #FF6B35;
+            color: white;
+        }
+        .delete-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 11px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 3% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 85%;
+            max-width: 900px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: black;
+        }
+        .settings-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .overhead-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .total-box {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #4CAF50;
+            margin-top: 15px;
+        }
+        .employee-time {
+            display: grid;
+            grid-template-columns: 1fr 80px 80px 80px 100px;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .time-entry {
+            background: #f8f9fa;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .template-card {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .template-card h4 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        .variance-indicator {
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        .variance-good { background: #c8e6c9; color: #2e7d32; }
+        .variance-warning { background: #fff3e0; color: #f57c00; }
+        .variance-bad { background: #ffcdd2; color: #c62828; }
+        .quality-checklist {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .quality-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .admin-only {
+            display: none !important;
+        }
+        .show-admin .admin-only {
+            display: table-cell !important;
+        }
+        .show-admin .admin-only.settings-section {
+            display: block !important;
+        }
+        .show-admin .admin-only.tab {
+            display: inline-block !important;
+        }
+        .employee-view {
+            display: table-cell;
+        }
+        .show-admin .employee-view {
+            display: none !important;
+        }
+        .privacy-notice {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Complete Business Tracker</h1>
+        
+        <div class="summary-cards" id="summaryCards">
+            <div class="card">
+                <h3>Total Revenue</h3>
+                <div class="value">$0</div>
+            </div>
+            <div class="card">
+                <h3>Total Profit</h3>
+                <div class="value">$0</div>
+            </div>
+            <div class="card">
+                <h3>Average Margin</h3>
+                <div class="value">0%</div>
+            </div>
+            <div class="card">
+                <h3>Quality Score</h3>
+                <div class="value">0%</div>
+            </div>
+            <div class="card">
+                <h3>Total Jobs</h3>
+                <div class="value">0</div>
+            </div>
+            <div class="card">
+                <h3>Avg $/Hour</h3>
+                <div class="value">$0</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('settings')">Settings</div>
+            <div class="tab" onclick="showTab('templates')">Job Templates</div>
+            <div class="tab" onclick="showTab('job-tracker')">Job Tracker</div>
+            <div class="tab admin-only" onclick="showTab('service-analysis')">Service Analysis</div>
+            <div class="tab admin-only" onclick="showTab('employee-analysis')">Employee Analysis</div>
+            <div class="tab admin-only" onclick="showTab('customer-analysis')">Customer Analysis</div>
+            <div class="tab admin-only" onclick="showTab('equipment-analysis')">Equipment Analysis</div>
+            <div class="tab admin-only" onclick="showTab('pricing-guide')">Pricing Guide</div>
+        </div>
+
+        <div id="settings" class="tab-content active">
+            <h2>Business Settings</h2>
+            
+            <div class="privacy-notice">
+                <strong>Multi-User Setup:</strong> Analysis tabs require admin access for privacy. 
+                <label style="margin-left: 20px;">
+                    <input type="checkbox" id="showAdmin" onchange="requestAdminAccess()" disabled> Admin Mode
+                </label>
+                <button class="btn export-btn" onclick="requestAdminAccess()" style="margin-left: 10px; padding: 4px 8px;">Admin Login</button>
+                <button class="btn delete-btn" onclick="logoutAdmin()" id="logoutBtn" style="margin-left: 5px; padding: 4px 8px; display: none;">Logout</button>
+            </div>
+            
+            <div class="settings-section">
+                <h3>Monthly Overhead</h3>
+                <button class="add-row-btn" onclick="addOverheadItem()">Add Expense</button>
+                <div id="overheadList">
+                    <!-- Will be populated -->
+                </div>
+                
+                <div class="total-box">
+                    <div style="display: flex; justify-content: space-between; font-weight: bold;">
+                        <span>Total Monthly Overhead:</span>
+                        <span>$<span id="totalOverhead">12,545</span></span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 8px;">
+                        <span>Hourly Overhead Rate:</span>
+                        <span>$<span id="hourlyOverhead">30.23</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Team Members</h3>
+                <div>Phil - Owner</div>
+                <div>Rakiah - Production</div>
+                <div>Kaylee - Production</div>
+                <div>Rachael - Production</div>
+                <div>Darrin - Production</div>
+                
+                <div class="admin-only" style="margin-top: 15px; padding: 10px; background: #f0f0f0; border-radius: 4px;">
+                    <h4>Admin View - Hourly Rates & Overhead:</h4>
+                    <div>Phil: $17.69/hr (60 hrs/week)</div>
+                    <div>Rakiah: $22.50/hr (35 hrs/week)</div>
+                    <div>Kaylee: $20.00/hr (35 hrs/week)</div>
+                    <div>Rachael: $20.00/hr (20 hrs/week)</div>
+                    <div>Darrin: $20.00/hr (20 hrs/week)</div>
+                    <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #ddd;">
+                        <strong>Overhead Rate:</strong> $<span id="adminOverheadRate">30.23</span>/hour<br>
+                        <button class="btn export-btn" onclick="showPasswordChangeModal()" style="margin-top: 10px; padding: 4px 8px;">Change Admin Password</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="templates" class="tab-content">
+            <h2>Job Templates</h2>
+            <button class="add-row-btn" onclick="addTemplate()">Add New Template</button>
+            
+            <div class="template-grid" id="templateGrid">
+                <!-- Templates will be populated here -->
+            </div>
+        </div>
+
+        <div id="job-tracker" class="tab-content">
+            <h2>Job Tracking</h2>
+            <button class="add-row-btn" onclick="addJobRow()">Add New Job</button>
+            <button class="template-btn" onclick="showTemplateModal()">Use Template</button>
+            <button class="export-btn" onclick="exportData()">Export CSV</button>
+            <button class="template-btn" onclick="showShopifyImportModal()">Import Shopify</button>
+            <button class="printavo-btn" onclick="showPrintavoImportModal()">Import Printavo</button>
+            
+            <div style="overflow-x: auto;">
+                <table id="jobTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Job #</th>
+                            <th>Service</th>
+                            <th>Customer</th>
+                            <th>Description</th>
+                            <th>Qty</th>
+                            <th>Sale Price</th>
+                            <th>Materials</th>
+                            <th>Equipment</th>
+                            <th>Employee Time</th>
+                            <th>Expected Time</th>
+                            <th>Variance</th>
+                            <th>Labor Cost</th>
+                            <th>Overhead</th>
+                            <th>Total Cost</th>
+                            <th>Profit</th>
+                            <th>Margin %</th>
+                            <th>$/Hour</th>
+                            <th>Quality</th>
+                        </tr>
+                    </thead>
+                    <tbody id="jobTableBody">
+                        <!-- Jobs will be added here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="service-analysis" class="tab-content">
+            <h2>Service Performance Analysis</h2>
+            <div style="overflow-x: auto;">
+                <table id="serviceAnalysisTable">
+                    <thead>
+                        <tr>
+                            <th>Service Type</th>
+                            <th>Jobs</th>
+                            <th>Revenue</th>
+                            <th>Labor Cost</th>
+                            <th>Overhead</th>
+                            <th>Total Cost</th>
+                            <th>Profit</th>
+                            <th>Margin %</th>
+                            <th>$/Hour</th>
+                            <th>Quality Score</th>
+                            <th>Performance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="serviceAnalysisBody">
+                        <tr><td colspan="11" style="text-align: center;">No jobs yet</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="employee-analysis" class="tab-content">
+            <h2>Employee Performance Analysis</h2>
+            <div style="overflow-x: auto;">
+                <table id="employeeAnalysisTable">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Hours</th>
+                            <th>Jobs</th>
+                            <th>Revenue Generated</th>
+                            <th>Profit Contribution</th>
+                            <th>Avg $/Hour</th>
+                            <th>Quality Score</th>
+                            <th>Efficiency</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeeAnalysisBody">
+                        <tr><td colspan="8" style="text-align: center;">Add employee time entries to see analysis</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="customer-analysis" class="tab-content">
+            <h2>Customer Profitability Analysis</h2>
+            <div style="overflow-x: auto;">
+                <table id="customerTable">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Total Jobs</th>
+                            <th>Total Revenue</th>
+                            <th>Total Profit</th>
+                            <th>Margin %</th>
+                            <th>Avg Job Size</th>
+                            <th>Quality Issues</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customerTableBody">
+                        <tr><td colspan="8" style="text-align: center;">No jobs yet</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="equipment-analysis" class="tab-content">
+            <h2>Equipment Utilization Analysis</h2>
+            <div style="overflow-x: auto;">
+                <table id="equipmentAnalysisTable">
+                    <thead>
+                        <tr>
+                            <th>Equipment</th>
+                            <th>Total Jobs</th>
+                            <th>Total Hours</th>
+                            <th>Monthly Cost</th>
+                            <th>Revenue Generated</th>
+                            <th>Profit Generated</th>
+                            <th>ROI %</th>
+                            <th>Utilization %</th>
+                            <th>Performance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="equipmentAnalysisBody">
+                        <tr><td colspan="9" style="text-align: center;">Equipment analysis will show after jobs are added</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="pricing-guide" class="tab-content">
+            <h2>Pricing Guidelines</h2>
+            <div style="margin-bottom: 20px;">
+                <label>Target Profit Margin (%): <input type="number" id="targetMargin" value="45" onchange="updatePricingGuide()"></label>
+                <label style="margin-left: 20px;">Target Hourly Profit ($): <input type="number" id="targetHourly" value="75" onchange="updatePricingGuide()"></label>
+            </div>
+            <div style="overflow-x: auto;">
+                <table id="pricingGuideTable">
+                    <thead>
+                        <tr>
+                            <th>Service Type</th>
+                            <th>Current Avg Margin</th>
+                            <th>Current Avg $/Hour</th>
+                            <th>Quality Impact</th>
+                            <th>Recommended Action</th>
+                            <th>Price Adjustment</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pricingGuideBody">
+                        <tr><td colspan="6" style="text-align: center;">Pricing recommendations will appear after adding jobs</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAdminLoginModal()">&times;</span>
+            <h3>Admin Access Required</h3>
+            <p>Enter the admin password to access financial analysis and wage information.</p>
+            
+            <div style="margin: 20px 0;">
+                <label><strong>Admin Password:</strong></label><br>
+                <input type="password" id="adminPassword" placeholder="Enter password" style="width: 300px; padding: 8px; margin: 10px 0; font-size: 14px;">
+                <div id="loginError" style="color: red; font-size: 12px; margin-top: 5px; display: none;"></div>
+            </div>
+            
+            <div style="margin: 20px 0; padding: 10px; background: #f0f8ff; border-radius: 4px; font-size: 12px;">
+                <strong>Default Password:</strong> business123<br>
+                <em>(You can change this in the admin settings after logging in)</em>
+            </div>
+            
+            <button class="btn add-row-btn" onclick="verifyAdminPassword()">Login</button>
+            <button class="btn export-btn" onclick="closeAdminLoginModal()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Password Change Modal -->
+    <div id="passwordChangeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePasswordChangeModal()">&times;</span>
+            <h3>Change Admin Password</h3>
+            <p>Update the admin password for security.</p>
+            
+            <div style="margin: 20px 0;">
+                <label><strong>Current Password:</strong></label><br>
+                <input type="password" id="currentPassword" style="width: 300px; padding: 8px; margin: 10px 0; font-size: 14px;">
+                
+                <label><strong>New Password:</strong></label><br>
+                <input type="password" id="newPassword" style="width: 300px; padding: 8px; margin: 10px 0; font-size: 14px;">
+                
+                <label><strong>Confirm New Password:</strong></label><br>
+                <input type="password" id="confirmPassword" style="width: 300px; padding: 8px; margin: 10px 0; font-size: 14px;">
+                
+                <div id="passwordError" style="color: red; font-size: 12px; margin-top: 5px; display: none;"></div>
+                <div id="passwordSuccess" style="color: green; font-size: 12px; margin-top: 5px; display: none;"></div>
+            </div>
+            
+            <button class="btn add-row-btn" onclick="changeAdminPassword()">Change Password</button>
+            <button class="btn export-btn" onclick="closePasswordChangeModal()">Cancel</button>
+        </div>
+    </div>
+    <div id="shopifyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeShopifyModal()">&times;</span>
+            <h3>Import Shopify Orders</h3>
+            <p>Upload your Shopify Orders CSV file to create jobs automatically.</p>
+            
+            <div style="margin: 20px 0;">
+                <label><strong>Select CSV File:</strong></label><br>
+                <input type="file" id="shopifyFile" accept=".csv" style="margin: 10px 0; padding: 8px;">
+            </div>
+            
+            <div style="margin: 20px 0;">
+                <h4>Default Settings</h4>
+                <div>Service: 
+                    <select id="shopifyDefaultService">
+                        <option value="Leather Patch Hats" selected>Leather Patch Hats</option>
+                        <option value="Screen Printing">Screen Printing</option>
+                        <option value="Embroidery">Embroidery</option>
+                        <option value="DTF (Direct to Film)">DTF</option>
+                    </select>
+                </div>
+                <div style="margin-top: 10px;">Equipment: 
+                    <select id="shopifyDefaultEquipment">
+                        <option value="Trotec Laser" selected>Trotec Laser</option>
+                        <option value="Screen Print Press">Screen Print Press</option>
+                        <option value="Embroidery Machine">Embroidery Machine</option>
+                        <option value="Mimaki DTF Printer">Mimaki DTF Printer</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button class="btn add-row-btn" onclick="processShopifyFile()">Import Orders</button>
+            <button class="btn export-btn" onclick="closeShopifyModal()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Printavo Import Modal -->
+    <div id="printavoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePrintavoModal()">&times;</span>
+            <h3>Import Printavo Jobs</h3>
+            <p>Upload your Printavo export CSV to import job data with production details.</p>
+            <p style="font-size: 12px; color: #666;">
+                <strong>From Printavo:</strong> Jobs → Export → CSV (include customer, pricing, and production data)
+            </p>
+            
+            <div style="margin: 20px 0;">
+                <label><strong>Select Printavo CSV File:</strong></label><br>
+                <input type="file" id="printavoFile" accept=".csv" style="margin: 10px 0; padding: 8px;">
+            </div>
+            
+            <div style="margin: 20px 0;">
+                <h4>Printavo Mapping Settings</h4>
+                <div style="font-size: 12px; color: #666; margin-bottom: 10px;">
+                    Printavo jobs will be mapped to services based on job type/description
+                </div>
+                <label>
+                    <input type="checkbox" id="includePrintavoTimes" checked> 
+                    Import production time estimates from Printavo
+                </label>
+            </div>
+            
+            <button class="btn add-row-btn" onclick="processPrintavoFile()">Import Jobs</button>
+            <button class="btn export-btn" onclick="closePrintavoModal()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Template Selection Modal -->
+    <div id="templateSelectModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeTemplateSelectModal()">&times;</span>
+            <h3>Select Job Template</h3>
+            <div class="template-grid" id="templateSelectGrid">
+                <!-- Will be populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee Time Modal -->
+    <div id="timeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeTimeModal()">&times;</span>
+            <h3>Employee Time Entry</h3>
+            <div id="timeEntryForm">
+                <!-- Time entries will be added here -->
+            </div>
+            <button class="btn add-row-btn" onclick="addTimeEntry()">Add Employee</button>
+            <button class="btn export-btn" onclick="saveTimeEntries()">Save</button>
+        </div>
+    </div>
+
+    <script>
+        // Data arrays
+        let jobs = [];
+        let overheadItems = [
+            { name: 'Rent', amount: 3650 },
+            { name: 'Base Payroll', amount: 5400 },
+            { name: 'Payroll Taxes', amount: 2000 },
+            { name: 'Utilities', amount: 700 },
+            { name: 'Insurance', amount: 450 },
+            { name: 'Phone/Internet', amount: 300 },
+            { name: 'Screen Print Equipment', amount: 3900 },
+            { name: 'Trotec Laser', amount: 1000 },
+            { name: 'Mimaki UV Printer', amount: 995 },
+            { name: 'Mimaki DTF Printer', amount: 800 },
+            { name: 'Embroidery Machine', amount: 1050 },
+            { name: 'Subscriptions', amount: 700 }
+        ];
+        
+        let jobTemplates = [
+            {
+                name: '50 T-Shirts - 2 Color Logo',
+                serviceType: 'Screen Printing',
+                quantity: 50,
+                expectedSetupTime: 45,
+                expectedProductionTime: 90,
+                estimatedMaterialCost: 200,
+                equipment: 'Screen Print Press',
+                notes: 'Standard 2-color front chest logo'
+            },
+            {
+                name: '25 Polo Shirts - Embroidered Logo',
+                serviceType: 'Embroidery',
+                quantity: 25,
+                expectedSetupTime: 30,
+                expectedProductionTime: 75,
+                estimatedMaterialCost: 150,
+                equipment: 'Embroidery Machine',
+                notes: 'Left chest embroidery, up to 10,000 stitches'
+            },
+            {
+                name: '100 Leather Patch Hats',
+                serviceType: 'Leather Patch Hats',
+                quantity: 100,
+                expectedSetupTime: 60,
+                expectedProductionTime: 180,
+                estimatedMaterialCost: 300,
+                equipment: 'Trotec Laser',
+                notes: 'Custom leather patch, laser engraved'
+            }
+        ];
+        
+        const employees = [
+            { name: 'Phil', rate: 17.69, weeklyHours: 60 },
+            { name: 'Rakiah', rate: 22.50, weeklyHours: 35 },
+            { name: 'Kaylee', rate: 20.00, weeklyHours: 35 },
+            { name: 'Rachael', rate: 20.00, weeklyHours: 20 },
+            { name: 'Darrin', rate: 20.00, weeklyHours: 20 }
+        ];
+
+        const serviceTypes = [
+            'Screen Printing', 'Embroidery', 'Laser Engraving', 
+            'Leather Patch Hats', 'DTF (Direct to Film)', 
+            'Online Store - Apparel', 'Online Store - Accessories', 'Design Services'
+        ];
+
+        const equipmentTypes = [
+            'Screen Print Press', 'Embroidery Machine', 'Trotec Laser',
+            'Mimaki UV Printer', 'Mimaki DTF Printer', 'Heat Press', 
+            'Vinyl Cutter', 'Manual Labor Only'
+        ];
+
+        const qualityCheckpoints = [
+            'Artwork Approved', 'Materials Inspected', 'Setup Verified',
+            'First Piece Approved', 'Quality During Production', 'Final Inspection',
+            'Packaging Complete', 'Customer Satisfied'
+        ];
+
+        let currentEditingJob = -1;
+        let isAdminLoggedIn = false;
+        let adminPassword = 'business123'; // Default password - can be changed
+
+        // Admin authentication functions
+        function requestAdminAccess() {
+            if (isAdminLoggedIn) {
+                // Already logged in, toggle off
+                logoutAdmin();
+            } else {
+                // Request login
+                document.getElementById('adminLoginModal').style.display = 'block';
+                document.getElementById('adminPassword').focus();
+            }
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('adminLoginModal').style.display = 'none';
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('loginError').style.display = 'none';
+        }
+
+        function verifyAdminPassword() {
+            const enteredPassword = document.getElementById('adminPassword').value;
+            const errorDiv = document.getElementById('loginError');
+            
+            if (enteredPassword === adminPassword) {
+                // Correct password
+                isAdminLoggedIn = true;
+                closeAdminLoginModal();
+                
+                // Show admin interface
+                const container = document.querySelector('.container');
+                container.classList.add('show-admin');
+                
+                // Update UI elements
+                document.getElementById('showAdmin').checked = true;
+                document.getElementById('logoutBtn').style.display = 'inline-block';
+                
+                // Force re-render of job table to show admin columns
+                renderJobTable();
+                
+                // Update admin overhead rate
+                const totalOverhead = overheadItems.reduce((sum, item) => sum + item.amount, 0);
+                const totalWeeklyHours = employees.reduce((sum, emp) => sum + emp.weeklyHours, 0);
+                const monthlyHours = totalWeeklyHours * 4.33;
+                const productiveHours = monthlyHours * 0.8;
+                const hourlyOverhead = totalOverhead / productiveHours;
+                const adminOverheadElement = document.getElementById('adminOverheadRate');
+                if (adminOverheadElement) {
+                    adminOverheadElement.textContent = hourlyOverhead.toFixed(2);
+                }
+                
+                // Update analysis if on an analysis tab
+                const activeTab = document.querySelector('.tab.active');
+                if (activeTab) {
+                    const tabText = activeTab.textContent.trim().toLowerCase();
+                    if (tabText.includes('service')) updateServiceAnalysis();
+                    if (tabText.includes('employee')) updateEmployeeAnalysis();
+                    if (tabText.includes('customer')) updateCustomerAnalysis();
+                    if (tabText.includes('equipment')) updateEquipmentAnalysis();
+                    if (tabText.includes('pricing')) updatePricingGuide();
+                }
+                
+                console.log('Admin logged in successfully'); // Debug
+                
+                // Add session timeout
+                setTimeout(() => {
+                    if (isAdminLoggedIn) {
+                        logoutAdmin();
+                        alert('Admin session expired for security. Please log in again if needed.');
+                    }
+                }, 3600000); // 1 hour
+                
+            } else {
+                // Wrong password
+                errorDiv.textContent = 'Incorrect password. Access denied.';
+                errorDiv.style.display = 'block';
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('adminPassword').focus();
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById('showAdmin').checked = false;
+            document.getElementById('logoutBtn').style.display = 'none';
+            
+            // Remove admin class
+            const container = document.querySelector('.container');
+            container.classList.remove('show-admin');
+            
+            // Force re-render job table to hide admin columns
+            renderJobTable();
+            
+            console.log('Admin logged out'); // Debug
+        }
+
+        function showPasswordChangeModal() {
+            document.getElementById('passwordChangeModal').style.display = 'block';
+        }
+
+        function closePasswordChangeModal() {
+            document.getElementById('passwordChangeModal').style.display = 'none';
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            document.getElementById('passwordError').style.display = 'none';
+            document.getElementById('passwordSuccess').style.display = 'none';
+        }
+
+        function changeAdminPassword() {
+            const current = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            const errorDiv = document.getElementById('passwordError');
+            const successDiv = document.getElementById('passwordSuccess');
+            
+            // Hide previous messages
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+            
+            // Validate current password
+            if (current !== adminPassword) {
+                errorDiv.textContent = 'Current password is incorrect.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            // Validate new password
+            if (newPass.length < 6) {
+                errorDiv.textContent = 'New password must be at least 6 characters long.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            // Validate password confirmation
+            if (newPass !== confirm) {
+                errorDiv.textContent = 'New passwords do not match.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            // Change password
+            adminPassword = newPass;
+            successDiv.textContent = 'Password changed successfully!';
+            successDiv.style.display = 'block';
+            
+            // Clear fields
+            setTimeout(() => {
+                closePasswordChangeModal();
+            }, 2000);
+        }
+
+        // Handle Enter key in password fields
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordField = document.getElementById('adminPassword');
+            if (passwordField) {
+                passwordField.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        verifyAdminPassword();
+                    }
+                });
+            }
+            
+            renderOverheadList();
+            saveSettings();
+        });
+
+        // Tab functions
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            switch(tabName) {
+                case 'templates':
+                    renderTemplates();
+                    break;
+                case 'service-analysis':
+                    if (isAdminLoggedIn) {
+                        updateServiceAnalysis();
+                    } else {
+                        requestAdminAccess();
+                        return;
+                    }
+                    break;
+                case 'employee-analysis':
+                    if (isAdminLoggedIn) {
+                        updateEmployeeAnalysis();
+                    } else {
+                        requestAdminAccess();
+                        return;
+                    }
+                    break;
+                case 'customer-analysis':
+                    if (isAdminLoggedIn) {
+                        updateCustomerAnalysis();
+                    } else {
+                        requestAdminAccess();
+                        return;
+                    }
+                    break;
+                case 'equipment-analysis':
+                    if (isAdminLoggedIn) {
+                        updateEquipmentAnalysis();
+                    } else {
+                        requestAdminAccess();
+                        return;
+                    }
+                    break;
+                case 'pricing-guide':
+                    if (isAdminLoggedIn) {
+                        updatePricingGuide();
+                    } else {
+                        requestAdminAccess();
+                        return;
+                    }
+                    break;
+            }
+        }
+
+        function toggleAdminView() {
+            const container = document.querySelector('.container');
+            if (isAdminLoggedIn && document.getElementById('showAdmin').checked) {
+                container.classList.add('show-admin');
+                // Show admin overhead rate
+                const totalOverhead = overheadItems.reduce((sum, item) => sum + item.amount, 0);
+                const totalWeeklyHours = employees.reduce((sum, emp) => sum + emp.weeklyHours, 0);
+                const monthlyHours = totalWeeklyHours * 4.33;
+                const productiveHours = monthlyHours * 0.8;
+                const hourlyOverhead = totalOverhead / productiveHours;
+                const adminOverheadElement = document.getElementById('adminOverheadRate');
+                if (adminOverheadElement) {
+                    adminOverheadElement.textContent = hourlyOverhead.toFixed(2);
+                }
+            } else {
+                container.classList.remove('show-admin');
+                // If trying to access admin features without login, show login
+                if (document.getElementById('showAdmin').checked && !isAdminLoggedIn) {
+                    document.getElementById('showAdmin').checked = false;
+                    requestAdminAccess();
+                }
+            }
+        }
+
+        // Settings functions
+        function saveSettings() {
+            const totalOverhead = overheadItems.reduce((sum, item) => sum + item.amount, 0);
+            const totalWeeklyHours = employees.reduce((sum, emp) => sum + emp.weeklyHours, 0);
+            const monthlyHours = totalWeeklyHours * 4.33;
+            const productiveHours = monthlyHours * 0.8; // 80% productive time
+            const hourlyOverhead = totalOverhead / productiveHours;
+            
+            document.getElementById('totalOverhead').textContent = totalOverhead.toLocaleString();
+            document.getElementById('hourlyOverhead').textContent = hourlyOverhead.toFixed(2);
+            updateSummaryCards();
+        }
+
+        function renderOverheadList() {
+            const container = document.getElementById('overheadList');
+            container.innerHTML = '';
+            
+            overheadItems.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'overhead-item';
+                div.innerHTML = `
+                    <span>${item.name}:</span>
+                    <span>$<input type="number" value="${item.amount}" onchange="updateOverheadItem(${index}, parseFloat(this.value))" style="width: 80px;">
+                    <button class="delete-btn" onclick="deleteOverheadItem(${index})">×</button></span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function addOverheadItem() {
+            const name = prompt('Enter expense name:');
+            const amount = parseFloat(prompt('Enter monthly amount:')) || 0;
+            
+            if (name) {
+                overheadItems.push({ name, amount });
+                renderOverheadList();
+                saveSettings();
+            }
+        }
+
+        function updateOverheadItem(index, amount) {
+            overheadItems[index].amount = amount || 0;
+            saveSettings();
+        }
+
+        function deleteOverheadItem(index) {
+            if (confirm('Delete this item?')) {
+                overheadItems.splice(index, 1);
+                renderOverheadList();
+                saveSettings();
+            }
+        }
+
+        // Template functions
+        function renderTemplates() {
+            const container = document.getElementById('templateGrid');
+            container.innerHTML = '';
+            
+            jobTemplates.forEach((template, index) => {
+                const div = document.createElement('div');
+                div.className = 'template-card';
+                
+                const totalTime = template.expectedSetupTime + template.expectedProductionTime;
+                
+                div.innerHTML = `
+                    <h4>${template.name}</h4>
+                    <div style="margin-bottom: 8px;">
+                        <strong>Service:</strong> ${template.serviceType}<br>
+                        <strong>Quantity:</strong> ${template.quantity}<br>
+                        <strong>Expected Time:</strong> ${totalTime} min<br>
+                        <strong>Equipment:</strong> ${template.equipment}<br>
+                        <strong>Est. Materials:</strong> $${template.estimatedMaterialCost}
+                    </div>
+                    <div style="font-size: 11px; color: #666; margin-bottom: 10px;">
+                        ${template.notes}
+                    </div>
+                    <button class="btn export-btn" onclick="useTemplate(${index})">Use Template</button>
+                    <button class="btn add-row-btn" onclick="editTemplate(${index})">Edit</button>
+                    <button class="btn delete-btn" onclick="deleteTemplate(${index})">Delete</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function addTemplate() {
+            const newTemplate = {
+                name: 'New Template',
+                serviceType: serviceTypes[0],
+                quantity: 1,
+                expectedSetupTime: 30,
+                expectedProductionTime: 60,
+                estimatedMaterialCost: 50,
+                equipment: equipmentTypes[0],
+                notes: 'Template description'
+            };
+            jobTemplates.push(newTemplate);
+            renderTemplates();
+        }
+
+        function editTemplate(index) {
+            // Simplified edit - just prompt for name
+            const newName = prompt('Enter template name:', jobTemplates[index].name);
+            if (newName) {
+                jobTemplates[index].name = newName;
+                renderTemplates();
+            }
+        }
+
+        function deleteTemplate(index) {
+            if (confirm('Delete this template?')) {
+                jobTemplates.splice(index, 1);
+                renderTemplates();
+            }
+        }
+
+        function useTemplate(templateIndex) {
+            const template = jobTemplates[templateIndex];
+            const newJob = {
+                date: new Date().toISOString().split('T')[0],
+                jobNum: `JOB${String(jobs.length + 1).padStart(3, '0')}`,
+                serviceType: template.serviceType,
+                customer: '',
+                description: template.name,
+                quantity: template.quantity,
+                salePrice: 0,
+                materialCost: template.estimatedMaterialCost,
+                equipment: template.equipment,
+                expectedTime: template.expectedSetupTime + template.expectedProductionTime,
+                employeeTime: [],
+                qualityChecks: {}
+            };
+            
+            qualityCheckpoints.forEach(checkpoint => {
+                newJob.qualityChecks[checkpoint] = false;
+            });
+            
+            jobs.push(newJob);
+            showTab('job-tracker');
+            renderJobTable();
+        }
+
+        function showTemplateModal() {
+            const container = document.getElementById('templateSelectGrid');
+            container.innerHTML = '';
+            
+            jobTemplates.forEach((template, index) => {
+                const div = document.createElement('div');
+                div.className = 'template-card';
+                div.innerHTML = `
+                    <h4>${template.name}</h4>
+                    <div style="margin-bottom:8px;">
+                        <strong>Service:</strong> ${template.serviceType}<br>
+                        <strong>Expected Time:</strong> ${template.expectedSetupTime + template.expectedProductionTime} min
+                    </div>
+                    <button class="btn add-row-btn" onclick="useTemplateAndClose(${index})">Use This Template</button>
+                `;
+                container.appendChild(div);
+            });
+            
+            document.getElementById('templateSelectModal').style.display = 'block';
+        }
+
+        function closeTemplateSelectModal() {
+            document.getElementById('templateSelectModal').style.display = 'none';
+        }
+
+        function useTemplateAndClose(index) {
+            closeTemplateSelectModal();
+            useTemplate(index);
+        }
+
+        // Job functions
+        function addJobRow() {
+            const newJob = {
+                date: new Date().toISOString().split('T')[0],
+                jobNum: `JOB${String(jobs.length + 1).padStart(3, '0')}`,
+                serviceType: 'Leather Patch Hats',
+                customer: '',
+                description: '',
+                quantity: 1,
+                salePrice: 0,
+                materialCost: 0,
+                equipment: 'Trotec Laser',
+                expectedTime: 0,
+                employeeTime: [],
+                qualityChecks: {}
+            };
+            
+            qualityCheckpoints.forEach(checkpoint => {
+                newJob.qualityChecks[checkpoint] = false;
+            });
+            
+            jobs.push(newJob);
+            renderJobTable();
+        }
+
+        function updateJob(index, field, value) {
+            jobs[index][field] = value;
+            renderJobTable();
+        }
+
+        function calculateJobMetrics(job) {
+            let totalLaborCost = 0;
+            let totalHours = 0;
+            
+            if (job.employeeTime) {
+                job.employeeTime.forEach(timeEntry => {
+                    const employee = employees.find(emp => emp.name === timeEntry.employee);
+                    if (employee) {
+                        const hours = ((timeEntry.setupTime || 0) + (timeEntry.productionTime || 0) + (timeEntry.sewingTime || 0)) / 60;
+                        totalLaborCost += hours * employee.rate;
+                        totalHours += hours;
+                    }
+                });
+            }
+            
+            const totalOverhead = overheadItems.reduce((sum, item) => sum + item.amount, 0);
+            const totalWeeklyHours = employees.reduce((sum, emp) => sum + emp.weeklyHours, 0);
+            const monthlyHours = totalWeeklyHours * 4.33;
+            const productiveHours = monthlyHours * 0.8;
+            const hourlyOverhead = totalOverhead / productiveHours;
+            const overheadCost = totalHours * hourlyOverhead;
+            
+            const totalCost = job.materialCost + totalLaborCost + overheadCost;
+            const profit = job.salePrice - totalCost;
+            const margin = job.salePrice > 0 ? (profit / job.salePrice * 100) : 0;
+            const hourlyRate = totalHours > 0 ? (profit / totalHours) : 0;
+            
+            // Time variance calculation
+            const actualTime = totalHours * 60;
+            const expectedTime = job.expectedTime || 0;
+            const timeVariance = expectedTime > 0 ? ((actualTime - expectedTime) / expectedTime * 100) : 0;
+            
+            // Quality score
+            let qualityScore = 0;
+            if (job.qualityChecks) {
+                const totalChecks = Object.keys(job.qualityChecks).length;
+                const passedChecks = Object.values(job.qualityChecks).filter(check => check).length;
+                qualityScore = totalChecks > 0 ? (passedChecks / totalChecks * 100) : 0;
+            }
+            
+            return { 
+                totalCost, profit, margin, hourlyRate, totalLaborCost, 
+                overheadCost, totalHours, timeVariance, qualityScore 
+            };
+        }
+
+        function getVarianceClass(variance) {
+            if (Math.abs(variance) <= 10) return 'variance-good';
+            if (Math.abs(variance) <= 25) return 'variance-warning';
+            return 'variance-bad';
+        }
+
+        function renderJobTable() {
+            const tbody = document.getElementById('jobTableBody');
+            tbody.innerHTML = '';
+            
+            jobs.forEach((job, index) => {
+                const metrics = calculateJobMetrics(job);
+                const row = tbody.insertRow();
+                
+                let timeDisplay = '0min';
+                if (job.employeeTime && job.employeeTime.length > 0) {
+                    const totalTime = job.employeeTime.reduce((sum, entry) => 
+                        sum + (entry.setupTime || 0) + (entry.productionTime || 0) + (entry.sewingTime || 0), 0);
+                    const employeeNames = job.employeeTime.map(entry => entry.employee.split(' ')[0]).join(', ');
+                    timeDisplay = `${totalTime}min (${employeeNames})`;
+                }
+
+                const varianceText = job.expectedTime > 0 ? 
+                    `${metrics.timeVariance.toFixed(0)}%` : 'No Standard';
+                const varianceClass = getVarianceClass(metrics.timeVariance);
+                const qualityDisplay = `${metrics.qualityScore.toFixed(0)}%`;
+                
+                row.innerHTML = `
+                    <td><input type="date" value="${job.date}" onchange="updateJob(${index}, 'date', this.value)"></td>
+                    <td><input type="text" value="${job.jobNum}" onchange="updateJob(${index}, 'jobNum', this.value)" style="width:80px;"></td>
+                    <td>
+                        <select onchange="updateJob(${index}, 'serviceType', this.value)">
+                            ${serviceTypes.map(type => `<option value="${type}" ${job.serviceType === type ? 'selected' : ''}>${type}</option>`).join('')}
+                        </select>
+                    </td>
+                    <td><input type="text" value="${job.customer}" onchange="updateJob(${index}, 'customer', this.value)"></td>
+                    <td><input type="text" value="${job.description}" onchange="updateJob(${index}, 'description', this.value)"></td>
+                    <td><input type="number" value="${job.quantity}" onchange="updateJob(${index}, 'quantity', parseInt(this.value))" style="width:60px;"></td>
+                    <td>$<input type="number" step="0.01" value="${job.salePrice}" onchange="updateJob(${index}, 'salePrice', parseFloat(this.value))" style="width:80px;"></td>
+                    <td class="admin-only">$<input type="number" step="0.01" value="${job.materialCost}" onchange="updateJob(${index}, 'materialCost', parseFloat(this.value))" style="width:80px;"></td>
+                    <td class="employee-view">Materials: ${job.materialCost}</td>
+                    <td>
+                        <select onchange="updateJob(${index}, 'equipment', this.value)">
+                            ${equipmentTypes.map(type => `<option value="${type}" ${job.equipment === type ? 'selected' : ''}>${type}</option>`).join('')}
+                        </select>
+                    </td>
+                    <td><button class="btn add-row-btn" onclick="openTimeModal(${index})" style="padding:4px 8px; font-size:10px;">${timeDisplay}</button></td>
+                    <td><input type="number" value="${job.expectedTime || 0}" onchange="updateJob(${index}, 'expectedTime', parseFloat(this.value))" style="width:60px;">min</td>
+                    <td><span class="variance-indicator ${varianceClass}">${varianceText}</span></td>
+                    <td class="admin-only">${metrics.totalLaborCost.toFixed(2)}</td>
+                    <td class="admin-only">${metrics.overheadCost.toFixed(2)}</td>
+                    <td class="admin-only">${metrics.totalCost.toFixed(2)}</td>
+                    <td class="admin-only" style="color:${metrics.profit >= 0 ? 'green' : 'red'};font-weight:bold;">${metrics.profit.toFixed(2)}</td>
+                    <td class="admin-only" style="font-weight:bold;">${metrics.margin.toFixed(1)}%</td>
+                    <td class="admin-only" style="font-weight:bold;">${metrics.hourlyRate.toFixed(2)}</td>
+                    <td><button class="btn template-btn" onclick="openQualityModal(${index})" style="padding:4px 8px; font-size:10px;">${qualityDisplay}</button></td>
+                `;
+            });
+            
+            updateSummaryCards();
+        }
+
+        // Time tracking functions
+        function openTimeModal(jobIndex) {
+            currentEditingJob = jobIndex;
+            const job = jobs[jobIndex];
+            
+            if (!job.employeeTime) {
+                job.employeeTime = [];
+            }
+            
+            renderTimeEntryForm(job.employeeTime);
+            document.getElementById('timeModal').style.display = 'block';
+        }
+
+        function closeTimeModal() {
+            document.getElementById('timeModal').style.display = 'none';
+            currentEditingJob = -1;
+        }
+
+        function renderTimeEntryForm(timeEntries) {
+            const container = document.getElementById('timeEntryForm');
+            container.innerHTML = '';
+            
+            timeEntries.forEach((entry, index) => {
+                const employee = employees.find(emp => emp.name === entry.employee);
+                const totalMinutes = (entry.setupTime || 0) + (entry.productionTime || 0) + (entry.sewingTime || 0);
+                const cost = employee ? (totalMinutes / 60 * employee.rate) : 0;
+                
+                const div = document.createElement('div');
+                div.className = 'time-entry';
+                div.innerHTML = `
+                    <div style="font-weight:bold; margin-bottom:8px;">
+                        ${entry.employee} - Cost: $${cost.toFixed(2)}
+                        <button class="delete-btn" onclick="deleteTimeEntry(${index})" style="float:right;">Delete</button>
+                    </div>
+                    <div class="employee-time">
+                        <select onchange="updateTimeEntry(${index}, 'employee', this.value)">
+                            ${employees.map(emp => `<option value="${emp.name}" ${entry.employee === emp.name ? 'selected' : ''}>${emp.name}</option>`).join('')}
+                        </select>
+                        <div><label>Setup (min):</label><input type="number" value="${entry.setupTime || 0}" onchange="updateTimeEntry(${index}, 'setupTime', parseInt(this.value))"></div>
+                        <div><label>Production (min):</label><input type="number" value="${entry.productionTime || 0}" onchange="updateTimeEntry(${index}, 'productionTime', parseInt(this.value))"></div>
+                        <div><label>Sewing (min):</label><input type="number" value="${entry.sewingTime || 0}" onchange="updateTimeEntry(${index}, 'sewingTime', parseInt(this.value))"></div>
+                        <div><strong>Total: ${totalMinutes} min</strong></div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function addTimeEntry() {
+            if (currentEditingJob >= 0) {
+                const job = jobs[currentEditingJob];
+                if (!job.employeeTime) {
+                    job.employeeTime = [];
+                }
+                job.employeeTime.push({
+                    employee: employees[0].name,
+                    setupTime: 0,
+                    productionTime: 0,
+                    sewingTime: 0
+                });
+                renderTimeEntryForm(job.employeeTime);
+            }
+        }
+
+        function updateTimeEntry(index, field, value) {
+            if (currentEditingJob >= 0) {
+                jobs[currentEditingJob].employeeTime[index][field] = value;
+                renderTimeEntryForm(jobs[currentEditingJob].employeeTime);
+            }
+        }
+
+        function deleteTimeEntry(index) {
+            if (currentEditingJob >= 0) {
+                jobs[currentEditingJob].employeeTime.splice(index, 1);
+                renderTimeEntryForm(jobs[currentEditingJob].employeeTime);
+            }
+        }
+
+        function saveTimeEntries() {
+            closeTimeModal();
+            renderJobTable();
+        }
+
+        function openQualityModal(jobIndex) {
+            const job = jobs[jobIndex];
+            if (!job.qualityChecks) {
+                job.qualityChecks = {};
+                qualityCheckpoints.forEach(checkpoint => {
+                    job.qualityChecks[checkpoint] = false;
+                });
+            }
+            
+            let modalHTML = `
+                <div class="modal" id="qualityModal" style="display:block;">
+                    <div class="modal-content">
+                        <span class="close" onclick="closeQualityModal()">&times;</span>
+                        <h3>Quality Control - ${job.jobNum}</h3>
+                        <div class="quality-checklist">
+            `;
+            
+            qualityCheckpoints.forEach((checkpoint, index) => {
+                const checked = job.qualityChecks[checkpoint] ? 'checked' : '';
+                modalHTML += `
+                    <div class="quality-item">
+                        <input type="checkbox" id="quality_${index}" ${checked} onchange="updateQualityCheck(${jobIndex}, '${checkpoint}', this.checked)">
+                        <label for="quality_${index}">${checkpoint}</label>
+                    </div>
+                `;
+            });
+            
+            modalHTML += `
+                        </div>
+                        <button class="btn export-btn" onclick="closeQualityModal()">Save Quality Checks</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+
+        function closeQualityModal() {
+            const modal = document.getElementById('qualityModal');
+            if (modal) {
+                modal.remove();
+            }
+            renderJobTable();
+        }
+
+        function updateQualityCheck(jobIndex, checkpoint, checked) {
+            jobs[jobIndex].qualityChecks[checkpoint] = checked;
+        }
+
+        // Shopify import functions
+        function showShopifyImportModal() {
+            document.getElementById('shopifyModal').style.display = 'block';
+        }
+
+        function closeShopifyModal() {
+            document.getElementById('shopifyModal').style.display = 'none';
+            document.getElementById('shopifyFile').value = '';
+        }
+
+        function processShopifyFile() {
+            const fileInput = document.getElementById('shopifyFile');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                alert('Please select a CSV file');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const csv = e.target.result;
+                parseShopifyCSV(csv);
+            };
+            reader.readAsText(file);
+        }
+
+        function parseShopifyCSV(csvText) {
+            const lines = csvText.split('\n');
+            const headers = lines[0].split(',').map(h => h.replace(/"/g, '').trim().toLowerCase());
+            
+            const orderCol = headers.findIndex(h => h.includes('name') && !h.includes('customer') && !h.includes('billing'));
+            const customerCol = headers.findIndex(h => (h.includes('billing') && h.includes('name')) || (h.includes('customer') && h.includes('name')));
+            const dateCol = headers.findIndex(h => h.includes('created') || h.includes('date'));
+            const totalCol = headers.findIndex(h => h.includes('total') && !h.includes('tax') && !h.includes('discount'));
+            
+            if (orderCol === -1 || totalCol === -1) {
+                alert('Could not find required columns. Please check your CSV format.');
+                return;
+            }
+            
+            const defaultService = document.getElementById('shopifyDefaultService').value;
+            const defaultEquipment = document.getElementById('shopifyDefaultEquipment').value;
+            
+            let importedCount = 0;
+            
+            for (let i = 1; i < lines.length; i++) {
+                if (lines[i].trim()) {
+                    const row = lines[i].split(',').map(cell => cell.replace(/"/g, '').trim());
+                    
+                    if (row.length >= Math.max(orderCol, totalCol) + 1) {
+                        const orderNumber = row[orderCol] || `SHOP-${Date.now()}-${i}`;
+                        const customer = row[customerCol] || 'Shopify Customer';
+                        const date = row[dateCol] ? formatDate(row[dateCol]) : new Date().toISOString().split('T')[0];
+                        const total = parseFloat(row[totalCol].replace(/[^0-9.-]/g, '')) || 0;
+                        
+                        if (total > 0) {
+                            const materialCost = Math.round(total * 0.4);
+                            
+                            const newJob = {
+                                date: date,
+                                jobNum: orderNumber,
+                                serviceType: defaultService,
+                                customer: customer,
+                                description: `Shopify Order (${defaultService})`,
+                                quantity: 1,
+                                salePrice: total,
+                                materialCost: materialCost,
+                                equipment: defaultEquipment,
+                                expectedTime: 0,
+                                employeeTime: [],
+                                qualityChecks: {}
+                            };
+                            
+                            qualityCheckpoints.forEach(checkpoint => {
+                                newJob.qualityChecks[checkpoint] = false;
+                            });
+                            
+                            jobs.push(newJob);
+                            importedCount++;
+                        }
+                    }
+                }
+            }
+            
+            alert(`Successfully imported ${importedCount} jobs from Shopify!`);
+            closeShopifyModal();
+            renderJobTable();
+        }
+
+        // Printavo import functions
+        function showPrintavoImportModal() {
+            document.getElementById('printavoModal').style.display = 'block';
+        }
+
+        function closePrintavoModal() {
+            document.getElementById('printavoModal').style.display = 'none';
+            document.getElementById('printavoFile').value = '';
+        }
+
+        function processPrintavoFile() {
+            const fileInput = document.getElementById('printavoFile');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                alert('Please select a CSV file');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const csv = e.target.result;
+                parsePrintavoCSV(csv);
+            };
+            reader.readAsText(file);
+        }
+
+        function parsePrintavoCSV(csvText) {
+            const lines = csvText.split('\n');
+            const headers = lines[0].split(',').map(h => h.replace(/"/g, '').trim().toLowerCase());
+            
+            // Find Printavo columns
+            const jobNumCol = headers.findIndex(h => h.includes('number') || h.includes('id'));
+            const customerCol = headers.findIndex(h => h.includes('customer') || h.includes('client'));
+            const dateCol = headers.findIndex(h => h.includes('date') || h.includes('created'));
+            const priceCol = headers.findIndex(h => h.includes('price') || h.includes('total') || h.includes('amount'));
+            const descCol = headers.findIndex(h => h.includes('description') || h.includes('name') || h.includes('title'));
+            const qtyCol = headers.findIndex(h => h.includes('quantity') || h.includes('qty'));
+            
+            console.log('Printavo columns found:', {
+                jobNum: jobNumCol, customer: customerCol, date: dateCol,
+                price: priceCol, desc: descCol, qty: qtyCol
+            });
+            
+            if (jobNumCol === -1) {
+                alert('Could not find job number column in Printavo CSV. Please check the format.');
+                return;
+            }
+            
+            const includeTimes = document.getElementById('includePrintavoTimes').checked;
+            let importedCount = 0;
+            
+            for (let i = 1; i < lines.length; i++) {
+                if (lines[i].trim()) {
+                    const row = lines[i].split(',').map(cell => cell.replace(/"/g, '').trim());
+                    
+                    if (row.length > Math.max(jobNumCol, customerCol || 0, priceCol || 0)) {
+                        const jobNumber = row[jobNumCol] || `PTV-${Date.now()}-${i}`;
+                        const customer = row[customerCol] || 'Printavo Customer';
+                        const date = row[dateCol] ? formatDate(row[dateCol]) : new Date().toISOString().split('T')[0];
+                        const price = parseFloat(row[priceCol]?.replace(/[^0-9.-]/g, '')) || 0;
+                        const description = row[descCol] || 'Printavo Job';
+                        const quantity = parseInt(row[qtyCol]) || 1;
+                        
+                        // Determine service type based on description
+                        let serviceType = 'Screen Printing'; // Default
+                        let equipment = 'Screen Print Press';
+                        let materialCostPercent = 0.3;
+                        
+                        const desc = description.toLowerCase();
+                        if (desc.includes('embroider') || desc.includes('stitch')) {
+                            serviceType = 'Embroidery';
+                            equipment = 'Embroidery Machine';
+                            materialCostPercent = 0.25;
+                        } else if (desc.includes('laser') || desc.includes('engrav') || desc.includes('patch') || desc.includes('leather')) {
+                            serviceType = 'Leather Patch Hats';
+                            equipment = 'Trotec Laser';
+                            materialCostPercent = 0.4;
+                        } else if (desc.includes('dtf') || desc.includes('transfer')) {
+                            serviceType = 'DTF (Direct to Film)';
+                            equipment = 'Mimaki DTF Printer';
+                            materialCostPercent = 0.35;
+                        } else if (desc.includes('uv') || desc.includes('print')) {
+                            serviceType = 'Online Store - Accessories';
+                            equipment = 'Mimaki UV Printer';
+                            materialCostPercent = 0.3;
+                        }
+                        
+                        const materialCost = Math.round(price * materialCostPercent);
+                        
+                        // Estimate time based on service type and quantity
+                        let expectedTime = 60; // Default 1 hour
+                        if (serviceType === 'Screen Printing') {
+                            expectedTime = 30 + (quantity * 1.5); // 30min setup + 1.5min per piece
+                        } else if (serviceType === 'Embroidery') {
+                            expectedTime = 20 + (quantity * 3); // 20min setup + 3min per piece
+                        } else if (serviceType === 'Leather Patch Hats') {
+                            expectedTime = 45 + (quantity * 2); // 45min setup + 2min per piece
+                        } else if (serviceType === 'DTF (Direct to Film)') {
+                            expectedTime = 15 + (quantity * 1); // 15min setup + 1min per piece
+                        }
+                        
+                        const newJob = {
+                            date: date,
+                            jobNum: jobNumber,
+                            serviceType: serviceType,
+                            customer: customer,
+                            description: `${description} (Printavo Import)`,
+                            quantity: quantity,
+                            salePrice: price,
+                            materialCost: materialCost,
+                            equipment: equipment,
+                            expectedTime: includeTimes ? Math.round(expectedTime) : 0,
+                            employeeTime: [],
+                            qualityChecks: {}
+                        };
+                        
+                        qualityCheckpoints.forEach(checkpoint => {
+                            newJob.qualityChecks[checkpoint] = false;
+                        });
+                        
+                        jobs.push(newJob);
+                        importedCount++;
+                    }
+                }
+            }
+            
+            alert(`Successfully imported ${importedCount} jobs from Printavo!`);
+            closePrintavoModal();
+            renderJobTable();
+        }
+
+        function formatDate(dateStr) {
+            try {
+                const date = new Date(dateStr);
+                return date.toISOString().split('T')[0];
+            } catch {
+                return new Date().toISOString().split('T')[0];
+            }
+        }
+
+        // Analysis functions (simplified for space)
+        function updateServiceAnalysis() {
+            const tbody = document.getElementById('serviceAnalysisBody');
+            if (jobs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="11" style="text-align: center;">No jobs yet</td></tr>';
+                return;
+            }
+            
+            const serviceData = {};
+            jobs.forEach(job => {
+                const metrics = calculateJobMetrics(job);
+                if (!serviceData[job.serviceType]) {
+                    serviceData[job.serviceType] = {
+                        jobs: 0, revenue: 0, laborCost: 0, overhead: 0,
+                        totalCost: 0, profit: 0, qualityScore: 0
+                    };
+                }
+                serviceData[job.serviceType].jobs++;
+                serviceData[job.serviceType].revenue += job.salePrice;
+                serviceData[job.serviceType].laborCost += metrics.totalLaborCost;
+                serviceData[job.serviceType].overhead += metrics.overheadCost;
+                serviceData[job.serviceType].totalCost += metrics.totalCost;
+                serviceData[job.serviceType].profit += metrics.profit;
+                serviceData[job.serviceType].qualityScore += metrics.qualityScore;
+            });
+            
+            tbody.innerHTML = '';
+            Object.entries(serviceData).forEach(([service, data]) => {
+                const avgMargin = data.revenue > 0 ? (data.profit / data.revenue * 100) : 0;
+                const avgHourlyRate = data.profit > 0 ? (data.profit / (data.laborCost / 20)) : 0; // Rough estimate
+                const avgQuality = data.qualityScore / data.jobs;
+                const performance = avgMargin >= 40 ? 'Excellent' : avgMargin >= 25 ? 'Good' : 'Needs Work';
+                
+                const row = tbody.insertRow();
+                row.className = performance === 'Excellent' ? 'profitable' : 
+                               performance === 'Good' ? 'break-even' : 'loss';
+                row.innerHTML = `
+                    <td><strong>${service}</strong></td>
+                    <td>${data.jobs}</td>
+                    <td>$${data.revenue.toLocaleString()}</td>
+                    <td>$${data.laborCost.toLocaleString()}</td>
+                    <td>$${data.overhead.toLocaleString()}</td>
+                    <td>$${data.totalCost.toLocaleString()}</td>
+                    <td>$${data.profit.toLocaleString()}</td>
+                    <td><strong>${avgMargin.toFixed(1)}%</strong></td>
+                    <td><strong>$${avgHourlyRate.toFixed(2)}</strong></td>
+                    <td>${avgQuality.toFixed(0)}%</td>
+                    <td><strong>${performance}</strong></td>
+                `;
+            });
+        }
+
+        function updateEmployeeAnalysis() {
+            const tbody = document.getElementById('employeeAnalysisBody');
+            
+            const employeeData = {};
+            jobs.forEach(job => {
+                const metrics = calculateJobMetrics(job);
+                if (job.employeeTime) {
+                    job.employeeTime.forEach(timeEntry => {
+                        if (!employeeData[timeEntry.employee]) {
+                            employeeData[timeEntry.employee] = {
+                                hours: 0, jobs: 0, revenue: 0, profit: 0, qualityScore: 0
+                            };
+                        }
+                        
+                        const hours = ((timeEntry.setupTime || 0) + (timeEntry.productionTime || 0) + (timeEntry.sewingTime || 0)) / 60;
+                        employeeData[timeEntry.employee].hours += hours;
+                        employeeData[timeEntry.employee].jobs++;
+                        employeeData[timeEntry.employee].revenue += job.salePrice / (job.employeeTime?.length || 1);
+                        employeeData[timeEntry.employee].profit += metrics.profit / (job.employeeTime?.length || 1);
+                        employeeData[timeEntry.employee].qualityScore += metrics.qualityScore;
+                    });
+                }
+            });
+            
+            if (Object.keys(employeeData).length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center;">Add employee time entries to see analysis</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = '';
+            Object.entries(employeeData).forEach(([empName, data]) => {
+                const avgHourlyProfit = data.hours > 0 ? data.profit / data.hours : 0;
+                const avgQuality = data.jobs > 0 ? data.qualityScore / data.jobs : 0;
+                const efficiency = avgQuality >= 85 && avgHourlyProfit >= 30 ? 'High' : 
+                                 avgQuality >= 70 && avgHourlyProfit >= 20 ? 'Medium' : 'Needs Training';
+                
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td><strong>${empName}</strong></td>
+                    <td>${data.hours.toFixed(1)}</td>
+                    <td>${data.jobs}</td>
+                    <td>${data.revenue.toLocaleString()}</td>
+                    <td>${data.profit.toLocaleString()}</td>
+                    <td>${avgHourlyProfit.toFixed(2)}</td>
+                    <td>${avgQuality.toFixed(0)}%</td>
+                    <td><strong>${efficiency}</strong></td>
+                `;
+            });
+        }
+
+        function updateCustomerAnalysis() {
+            const tbody = document.getElementById('customerTableBody');
+            
+            if (jobs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center;">No jobs yet</td></tr>';
+                return;
+            }
+            
+            const customerData = {};
+            jobs.forEach(job => {
+                const metrics = calculateJobMetrics(job);
+                if (!customerData[job.customer]) {
+                    customerData[job.customer] = {
+                        jobs: 0, revenue: 0, profit: 0, qualityIssues: 0
+                    };
+                }
+                
+                customerData[job.customer].jobs++;
+                customerData[job.customer].revenue += job.salePrice;
+                customerData[job.customer].profit += metrics.profit;
+                
+                // Count quality issues
+                if (job.qualityChecks) {
+                    const failedChecks = Object.values(job.qualityChecks).filter(check => !check).length;
+                    if (failedChecks > 2) customerData[job.customer].qualityIssues++;
+                }
+            });
+            
+            tbody.innerHTML = '';
+            Object.entries(customerData).forEach(([customer, data]) => {
+                const avgMargin = data.revenue > 0 ? (data.profit / data.revenue * 100) : 0;
+                const avgJobSize = data.jobs > 0 ? data.revenue / data.jobs : 0;
+                const qualityIssueRate = data.jobs > 0 ? (data.qualityIssues / data.jobs * 100) : 0;
+                const status = avgMargin >= 40 && qualityIssueRate <= 10 ? 'Premium' :
+                             avgMargin >= 25 && qualityIssueRate <= 20 ? 'Good' :
+                             avgMargin >= 15 ? 'Average' : 'Review Needed';
+                
+                const row = tbody.insertRow();
+                row.className = status === 'Premium' ? 'profitable' : 
+                               status === 'Good' ? 'break-even' : 'loss';
+                row.innerHTML = `
+                    <td><strong>${customer || 'Unnamed Customer'}</strong></td>
+                    <td>${data.jobs}</td>
+                    <td>${data.revenue.toLocaleString()}</td>
+                    <td>${data.profit.toLocaleString()}</td>
+                    <td><strong>${avgMargin.toFixed(1)}%</strong></td>
+                    <td>${avgJobSize.toFixed(0)}</td>
+                    <td>${qualityIssueRate.toFixed(0)}%</td>
+                    <td><strong>${status}</strong></td>
+                `;
+            });
+        }
+
+        function updateEquipmentAnalysis() {
+            const tbody = document.getElementById('equipmentAnalysisBody');
+            
+            if (jobs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align: center;">Equipment analysis will show after jobs are added</td></tr>';
+                return;
+            }
+            
+            const equipmentData = {};
+            const equipmentCosts = {
+                'Screen Print Press': 3900,
+                'Embroidery Machine': 1050,
+                'Trotec Laser': 1000,
+                'Mimaki UV Printer': 995,
+                'Mimaki DTF Printer': 800,
+                'Heat Press': 200,
+                'Vinyl Cutter': 150,
+                'Manual Labor Only': 0
+            };
+            
+            jobs.forEach(job => {
+                const metrics = calculateJobMetrics(job);
+                const equipment = job.equipment || 'Manual Labor Only';
+                
+                if (!equipmentData[equipment]) {
+                    equipmentData[equipment] = {
+                        jobs: 0, hours: 0, revenue: 0, profit: 0,
+                        monthlyCost: equipmentCosts[equipment] || 0
+                    };
+                }
+                
+                equipmentData[equipment].jobs++;
+                equipmentData[equipment].hours += metrics.totalHours;
+                equipmentData[equipment].revenue += job.salePrice;
+                equipmentData[equipment].profit += metrics.profit;
+            });
+            
+            tbody.innerHTML = '';
+            Object.entries(equipmentData).forEach(([equipment, data]) => {
+                const roi = data.monthlyCost > 0 ? ((data.profit * 12) / data.monthlyCost * 100) : 0;
+                const utilization = data.hours / 176 * 100; // 176 = 8hrs/day * 22 days
+                const performance = roi >= 200 ? 'Excellent' : roi >= 100 ? 'Good' : 'Poor';
+                
+                const row = tbody.insertRow();
+                row.className = performance === 'Excellent' ? 'profitable' : 
+                               performance === 'Good' ? 'break-even' : 'loss';
+                row.innerHTML = `
+                    <td><strong>${equipment}</strong></td>
+                    <td>${data.jobs}</td>
+                    <td>${data.hours.toFixed(1)}</td>
+                    <td>${data.monthlyCost.toLocaleString()}</td>
+                    <td>${data.revenue.toLocaleString()}</td>
+                    <td>${data.profit.toLocaleString()}</td>
+                    <td><strong>${roi.toFixed(0)}%</strong></td>
+                    <td>${Math.min(utilization, 100).toFixed(1)}%</td>
+                    <td><strong>${performance}</strong></td>
+                `;
+            });
+        }
+
+        function updatePricingGuide() {
+            const tbody = document.getElementById('pricingGuideBody');
+            
+            if (jobs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">Pricing recommendations will appear after adding jobs</td></tr>';
+                return;
+            }
+            
+            const targetMargin = parseFloat(document.getElementById('targetMargin').value) || 45;
+            const targetHourly = parseFloat(document.getElementById('targetHourly').value) || 75;
+            
+            const serviceData = {};
+            jobs.forEach(job => {
+                const metrics = calculateJobMetrics(job);
+                if (!serviceData[job.serviceType]) {
+                    serviceData[job.serviceType] = {
+                        margins: [], hourlyRates: [], qualityScores: []
+                    };
+                }
+                serviceData[job.serviceType].margins.push(metrics.margin);
+                serviceData[job.serviceType].hourlyRates.push(metrics.hourlyRate);
+                serviceData[job.serviceType].qualityScores.push(metrics.qualityScore);
+            });
+            
+            tbody.innerHTML = '';
+            Object.entries(serviceData).forEach(([service, data]) => {
+                const avgMargin = data.margins.reduce((a, b) => a + b, 0) / data.margins.length;
+                const avgHourlyRate = data.hourlyRates.reduce((a, b) => a + b, 0) / data.hourlyRates.length;
+                const avgQuality = data.qualityScores.reduce((a, b) => a + b, 0) / data.qualityScores.length;
+                
+                let recommendation = '';
+                let priceAdjustment = '';
+                let qualityImpact = avgQuality >= 90 ? 'Excellent - Premium pricing justified' :
+                                   avgQuality >= 75 ? 'Good - Standard pricing appropriate' :
+                                   avgQuality >= 60 ? 'Fair - Quality improvements needed' :
+                                   'Poor - Focus on quality first';
+                
+                if (avgMargin < targetMargin || avgHourlyRate < targetHourly) {
+                    if (avgQuality >= 75) {
+                        const marginGap = Math.max(0, targetMargin - avgMargin);
+                        const hourlyGap = Math.max(0, targetHourly - avgHourlyRate);
+                        const suggestedIncrease = Math.max(marginGap / 100 * 1.5, hourlyGap / avgHourlyRate * 100);
+                        recommendation = 'Increase prices';
+                        priceAdjustment = `+${suggestedIncrease.toFixed(0)}%`;
+                    } else {
+                        recommendation = 'Improve quality first';
+                        priceAdjustment = 'Focus on quality systems';
+                    }
+                } else if (avgMargin > targetMargin + 15) {
+                    recommendation = 'Premium pricing - monitor competition';
+                    priceAdjustment = 'Market research recommended';
+                } else {
+                    recommendation = 'Maintain current pricing';
+                    priceAdjustment = 'On target';
+                }
+                
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td><strong>${service}</strong></td>
+                    <td>${avgMargin.toFixed(1)}%</td>
+                    <td>${avgHourlyRate.toFixed(2)}</td>
+                    <td style="font-size:11px;">${qualityImpact}</td>
+                    <td><strong>${recommendation}</strong></td>
+                    <td><strong>${priceAdjustment}</strong></td>
+                `;
+            });
+        }
+
+        function updateSummaryCards() {
+            const totalRevenue = jobs.reduce((sum, job) => sum + job.salePrice, 0);
+            const totalProfit = jobs.reduce((sum, job) => {
+                const metrics = calculateJobMetrics(job);
+                return sum + metrics.profit;
+            }, 0);
+            const avgMargin = jobs.length > 0 ? jobs.reduce((sum, job) => {
+                const metrics = calculateJobMetrics(job);
+                return sum + metrics.margin;
+            }, 0) / jobs.length : 0;
+            const avgQuality = jobs.length > 0 ? jobs.reduce((sum, job) => {
+                const metrics = calculateJobMetrics(job);
+                return sum + metrics.qualityScore;
+            }, 0) / jobs.length : 0;
+            const totalHours = jobs.reduce((sum, job) => {
+                const metrics = calculateJobMetrics(job);
+                return sum + metrics.totalHours;
+            }, 0);
+            const avgHourlyProfit = totalHours > 0 ? totalProfit / totalHours : 0;
+
+            document.getElementById('summaryCards').innerHTML = `
+                <div class="card">
+                    <h3>Total Revenue</h3>
+                    <div class="value">${totalRevenue.toLocaleString()}</div>
+                </div>
+                <div class="card">
+                    <h3>Total Profit</h3>
+                    <div class="value">${totalProfit.toLocaleString()}</div>
+                </div>
+                <div class="card">
+                    <h3>Average Margin</h3>
+                    <div class="value">${avgMargin.toFixed(1)}%</div>
+                </div>
+                <div class="card">
+                    <h3>Quality Score</h3>
+                    <div class="value">${avgQuality.toFixed(0)}%</div>
+                </div>
+                <div class="card">
+                    <h3>Total Jobs</h3>
+                    <div class="value">${jobs.length}</div>
+                </div>
+                <div class="card">
+                    <h3>Avg $/Hour</h3>
+                    <div class="value">${avgHourlyProfit.toFixed(0)}</div>
+                </div>
+            `;
+        }
+
+        function exportData() {
+            let csv = 'Date,Job#,Service Type,Customer,Description,Quantity,Sale Price,Material Cost,Equipment,Expected Time,Labor Cost,Overhead Cost,Total Cost,Profit,Margin %,Quality Score\n';
+            
+            jobs.forEach(job => {
+                const metrics = calculateJobMetrics(job);
+                csv += `${job.date},"${job.jobNum}","${job.serviceType}","${job.customer}","${job.description}",${job.quantity},${job.salePrice},${job.materialCost},"${job.equipment}",${job.expectedTime || 0},${metrics.totalLaborCost.toFixed(2)},${metrics.overheadCost.toFixed(2)},${metrics.totalCost.toFixed(2)},${metrics.profit.toFixed(2)},${metrics.margin.toFixed(1)},${metrics.qualityScore.toFixed(0)}\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'complete_business_tracking_data.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderOverheadList();
+            saveSettings();
+        });
+    </script>
+</body>
+</html>
